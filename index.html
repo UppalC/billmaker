@@ -23,17 +23,25 @@
 <style>
 :root{--a:#0f766e;--ink:#0f172a;--mu:#5b6678;--bd:#d6dce6;--bg:#edf0f5}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;gap:8px;align-items:center;padding:10px 16px;flex-wrap:wrap}
-header b{font-size:17px;margin-right:auto}
+html,body{height:100%}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{background:var(--ink);color:#fff;display:flex;gap:8px;align-items:center;padding:8px 14px;flex-wrap:wrap}
+header b{font-size:17px}.sv{margin-right:auto;font-size:12px;color:#99f6e4}
 button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:#fff;color:var(--ink);border-radius:8px;padding:7px 12px;display:inline-flex;gap:6px;align-items:center}
 button:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid #2dd4bf;outline-offset:1px}
 .p{background:var(--a);border-color:var(--a);color:#fff}.w{background:#15803d;border-color:#15803d;color:#fff}
 .lk{border:0;background:none;color:var(--a);text-decoration:underline;padding:4px}
 svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-main{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);gap:16px;padding:16px;max-width:1300px;margin:auto}
-.hint{margin:0 0 10px;color:var(--mu);font-size:13px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr);gap:14px;padding:14px;width:100%;max-width:1400px;margin:auto}
+#fm,#pvw{min-height:0;overflow:auto}
+#fm{padding-right:4px}
+#pvw{background:#dde3ec;border-radius:10px;padding:0 12px 14px}
+.pbar{position:sticky;top:0;left:0;z-index:2;display:flex;gap:8px;align-items:center;padding:8px 0;background:#dde3ec;font-size:13px;color:var(--mu)}
+.bgb{display:none}
+#fit{margin:0 auto;overflow:hidden}
+.qs{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:grid;gap:6px}
+.qs span{font-size:13px;color:var(--mu)}.qs div{display:flex;gap:8px;flex-wrap:wrap}
 details{background:#fff;border:1px solid var(--bd);border-radius:10px;margin-bottom:10px}
 summary{padding:12px 14px;font-weight:600;cursor:pointer}
 .g{padding:0 14px 14px;display:grid;gap:10px;grid-template-columns:1fr 1fr}.g>.f{grid-column:1/-1}
@@ -44,10 +52,10 @@ input[type=color]{padding:2px;height:38px}textarea{min-height:60px;resize:vertic
 .tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .ir{display:grid;grid-template-columns:1fr 60px 84px 36px;gap:6px;margin-bottom:6px}
 .warn{background:#fef3c7;color:#78350f;padding:8px 10px;border-radius:8px;font-size:13px;margin:0}
-#sheet{background:#fff;color:#111;margin:0 auto;padding:22px;max-width:794px;box-shadow:0 2px 16px #0003;font-size:13px;position:relative;overflow:hidden;min-height:300px}
-#sheet.l80{max-width:302px;font-size:11px;padding:10px}#sheet.l58{max-width:219px;font-size:10px;padding:8px}
+#sheet{background:#fff;color:#111;padding:22px;width:794px;transform-origin:0 0;box-shadow:0 2px 16px #0003;font-size:13px;position:relative;overflow:hidden;min-height:300px}
+#sheet.l80{padding:10px}#sheet.l58{padding:8px}
 #sheet h1{font-size:1.7em;margin:12px 0 4px}#sheet h2{margin:0;font-size:1.3em}
-.hd{display:flex;gap:12px;align-items:center}.lg{max-height:64px;max-width:120px;object-fit:contain}
+.hd{display:flex;gap:12px;align-items:center}.hd.c{flex-direction:column;text-align:center}.lg{max-width:45%;object-fit:contain}
 .mt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0}
 #sheet table{width:100%;border-collapse:collapse;margin:10px 0}
 #sheet th{background:var(--ac);color:#fff;text-align:left}
@@ -58,40 +66,40 @@ input[type=color]{padding:2px;height:38px}textarea{min-height:60px;resize:vertic
 .sg{display:block;width:120px;height:44px;margin:auto;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat}
 .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:6em;font-weight:900;opacity:.06;transform:rotate(-25deg);pointer-events:none;text-align:center}
 .sm{font-size:.85em;color:#555}
-footer{max-width:900px;margin:10px auto 80px;padding:0 16px;color:var(--mu);font-size:13px}
+footer{margin:14px 0 20px;color:var(--mu);font-size:13px}
 footer h2{font-size:17px;color:var(--ink)}footer h3{font-size:14px;margin:12px 0 2px;color:var(--ink)}footer p{margin:0 0 6px}
 dialog{max-width:680px;width:92%;border:0;border-radius:12px;padding:0}dialog::backdrop{background:#0009}
 .dc{padding:18px;max-height:68vh;overflow:auto;font-size:14px}.dc h3{margin:14px 0 4px}.dc p,.dc li{margin:0 0 6px}
 .df{padding:12px 18px;border-top:1px solid var(--bd);display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
-#ts{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:20}
+#ts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:20;text-align:center}
 #cb{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:19}
-.tabs{display:none}
-@media(max-width:900px){main{grid-template-columns:1fr;padding:10px}.tabs{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);padding:8px;gap:8px;z-index:6}.tabs button{flex:1;justify-content:center}body[data-v=f] #pvw,body[data-v=p] #fm{display:none}.g{grid-template-columns:1fr}}
-@media print{body *{visibility:hidden}#sheet,#sheet *{visibility:visible}#pvw{display:block!important}#sheet{position:absolute;left:0;top:0;width:100%;max-width:none;box-shadow:none;margin:0;min-height:0}#sheet.l80{width:80mm}#sheet.l58{width:58mm}body{background:#fff}}
+@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,5fr) minmax(0,7fr);padding:8px;gap:8px}body.big main{grid-template-rows:minmax(0,9fr) minmax(0,4fr)}#pvw{order:-1}.g{grid-template-columns:1fr}.tx{display:none}.bgb{display:inline-flex}header b{font-size:15px}header{padding:6px 10px}}
+@media print{header,#fm,.pbar,#cb,#ts{display:none!important}html,body{height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}main{display:block!important;padding:0!important;height:auto!important}#pvw{display:block!important;overflow:visible!important;height:auto!important;padding:0!important;background:#fff}#fit{width:auto!important;height:auto!important;overflow:visible!important}#sheet{transform:none!important;box-shadow:none!important;width:100%!important;min-height:0}#sheet.l80{width:80mm!important}#sheet.l58{width:58mm!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
-<body data-v="f">
+<body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="s1" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol><symbol id="s2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></symbol><symbol id="s3" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></symbol><symbol id="s4" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1121 11.5z"/></symbol></svg>
 <noscript><p style="padding:16px">BillMaker needs JavaScript to run. Please enable it in your browser.</p></noscript>
-<header><b>BillMaker Pro Studio</b>
+<header><b>BillMaker Pro Studio</b><span id="sv" class="sv">Saved on this device</span>
 <button id="bn" type="button">New bill</button>
-<button id="bw" class="w" type="button"><svg class="i"><use href="#s4"/></svg>WhatsApp</button>
-<button id="bs" type="button"><svg class="i"><use href="#s1"/></svg>Share</button>
-<button id="bc" type="button"><svg class="i"><use href="#s3"/></svg>Copy</button>
-<button id="bp" class="p" type="button"><svg class="i"><use href="#s2"/></svg>Print / PDF</button></header>
+<button id="bw" class="w" type="button" aria-label="Send on WhatsApp"><svg class="i"><use href="#s4"/></svg><span class="tx">WhatsApp</span></button>
+<button id="bs" type="button" aria-label="Share"><svg class="i"><use href="#s1"/></svg><span class="tx">Share</span></button>
+<button id="bc" type="button" aria-label="Copy bill text"><svg class="i"><use href="#s3"/></svg><span class="tx">Copy</span></button>
+<button id="bp" class="p" type="button" aria-label="Print or save PDF"><svg class="i"><use href="#s2"/></svg><span class="tx">Print / PDF</span></button></header>
 <main>
 <div id="fm">
-<p class="hint">Fill the sections below. The bill updates live. Everything is optional and saved on this device.</p>
-<details open><summary>1. Bill type and paper</summary><div class="g">
+<div class="qs"><b>Quick style</b><span>One tap sets paper and what is shown. You can still change everything.</span><div><button type="button" data-ps="s">Simple bill</button><button type="button" data-ps="r">Shop receipt</button><button type="button" data-ps="f">Full invoice</button></div></div>
+<details open><summary>1. Bill type (bill ki qisam)</summary><div class="g">
 <label>Type<select data-k="dt"><option value="inv">Invoice</option><option value="tax">Tax invoice</option><option value="quo">Quotation</option><option value="est">Estimate</option><option value="cm">Cash memo</option><option value="rc">Receipt</option></select></label>
 <label>Custom title (optional)<input data-k="title" maxlength="40" placeholder="Empty = default"></label>
 <label>Bill number<input data-k="no" maxlength="20"></label>
 <label>Date<input type="date" data-k="date"></label>
 <label>Paper<select data-k="lay"><option value="a4">A4 full sheet</option><option value="l80">80 mm thermal</option><option value="l58">58 mm thermal</option></select></label>
 <label>Currency<input data-k="cur" maxlength="6"></label>
-<p id="tw" class="warn f" hidden>A tax invoice should show your NTN and STRN. Add both in section 2, and confirm local tax rules with a tax advisor.</p>
+<label>Decimals<select data-k="dc"><option value="2">2 (150.00)</option><option value="0">0 (150)</option></select></label>
+<p id="tw" class="warn f" hidden>A tax invoice should show your NTN and STRN. Add both in step 2, and confirm local tax rules with a tax advisor.</p>
 </div></details>
-<details open><summary>2. Your business</summary><div class="g">
+<details><summary>2. Your shop (dukan ki maloomat)</summary><div class="g">
 <label class="f">Business name<input data-k="bn" maxlength="80"></label>
 <label class="f">Tagline<input data-k="tag" maxlength="80"></label>
 <label>Phone<input data-k="ph" maxlength="30" inputmode="tel" placeholder="03XX-XXXXXXX"></label>
@@ -102,17 +110,17 @@ dialog{max-width:680px;width:92%;border:0;border-radius:12px;padding:0}dialog::b
 <label class="f" data-f="logo">Logo (PNG, JPG or WebP)<input id="lf" type="file" accept="image/png,image/jpeg,image/webp"></label>
 <button id="lr" type="button" data-f="logo">Remove logo</button>
 </div></details>
-<details open><summary>3. Customer</summary><div class="g">
+<details><summary>3. Customer (gahak)</summary><div class="g">
 <label class="f">Customer name<input data-k="cn" maxlength="80"></label>
 <label>WhatsApp number<input data-k="cp" maxlength="25" inputmode="tel" placeholder="03XX-XXXXXXX"></label>
 <label>Address<textarea data-k="ca" maxlength="200"></textarea></label>
 </div></details>
-<details open><summary>4. Items</summary><div class="g">
+<details><summary>4. Items (saman)</summary><div class="g">
 <label class="f">Pricing<select data-k="mode"><option value="it">Itemized list</option><option value="lump">Single lump-sum price</option></select></label>
 <div class="f" id="itw"><div id="rows"></div><button id="ad" type="button">+ Add item</button></div>
 <div class="f g" id="lw" style="padding:0"><label class="f">Description<input data-k="ld" maxlength="120"></label><label class="f">Amount<input type="number" min="0" step="any" data-k="lump"></label></div>
 </div></details>
-<details open><summary>5. Tax, discount and payment</summary><div class="g">
+<details><summary>5. Payment, tax and discount (raqam)</summary><div class="g">
 <label>Tax %<input type="number" min="0" max="100" step="any" data-k="tax"></label>
 <label>Discount type<select data-k="dm"><option value="fx">Fixed amount</option><option value="pc">Percent %</option></select></label>
 <label>Discount<input type="number" min="0" step="any" data-k="dv"></label>
@@ -120,28 +128,33 @@ dialog{max-width:680px;width:92%;border:0;border-radius:12px;padding:0}dialog::b
 <label>Amount paid<input type="number" min="0" step="any" data-k="pd"></label>
 <label>Status<select data-k="st"><option value="auto">Automatic</option><option value="PAID">Paid</option><option value="PARTIAL">Partial payment</option><option value="UNPAID">Unpaid</option><option value="CREDIT">Udhar / Credit</option></select></label>
 </div></details>
-<details><summary>6. Look, signature and what to show</summary><div class="g">
+<details><summary>6. Design (style)</summary><div class="g">
 <label>Accent color<input type="color" data-k="ac"></label>
 <label>Signature and stamp ink<input type="color" data-k="ink"></label>
+<label>Font<select data-k="ff"><option value="s">Clean</option><option value="r">Classic serif</option><option value="m">Typewriter</option></select></label>
+<label>Text size<select data-k="fs"><option value="s">Small</option><option value="m">Normal</option><option value="l">Large</option></select></label>
+<label>Header position<select data-k="ha"><option value="l">Left</option><option value="c">Center</option></select></label>
+<label>Logo size<select data-k="ls"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label>
 <label class="f" data-f="sig">Signature image (dark ink on light paper works best)<input id="sf" type="file" accept="image/png,image/jpeg,image/webp"></label>
 <button id="sr" type="button" data-f="sig">Remove signature</button>
+<label class="f">Watermark text (empty = payment status)<input data-k="wmt" maxlength="30"></label>
 <label class="f">Notes<textarea data-k="nt" maxlength="300"></textarea></label>
 <label class="f">Footer terms (your own policy)<textarea data-k="ft" maxlength="300"></textarea></label>
-<div class="f tg" id="tg"></div>
 </div></details>
-</div>
-<div id="pvw"><div id="sheet" aria-live="polite"></div></div>
-</main>
+<details><summary>7. Show or hide (kya dikhana hai)</summary><div class="g"><div class="f tg" id="tg"></div></div></details>
+<details><summary>8. Wording (alfaz badlain)</summary><div class="g"><p class="f sm" style="margin:0;color:var(--mu)">Change any word printed on the bill, for example Tax to GST. Empty keeps the original.</p><div class="f g" id="lbx" style="padding:0"></div></div></details>
 <footer>
 <section><h2>Free invoice, quotation and POS receipt maker</h2>
 <p>BillMaker Pro Studio helps shops, freelancers and small businesses make clean bills, quotations, estimates, cash memos and receipts on A4, 80 mm or 58 mm paper.</p>
 <h3>Is my data safe?</h3><p>Bills and logos are stored only in your browser on your device. Nothing is uploaded to a server.</p>
-<h3>Can I print on thermal paper?</h3><p>Yes. Choose 80 mm or 58 mm in section 1, then press Print / PDF.</p>
+<h3>Can I print on thermal paper?</h3><p>Yes. Choose 80 mm or 58 mm in step 1, then press Print / PDF. To get a PDF file, choose Save as PDF in the print window.</p>
 <h3>Can I send a bill on WhatsApp?</h3><p>Yes. Enter the customer number and press WhatsApp. A text summary opens in WhatsApp, and you can attach the PDF yourself.</p></section>
 <p><button class="lk" data-d="t" type="button">Terms &amp; Conditions</button><button class="lk" data-d="p" type="button">Privacy Policy</button><button class="lk" data-d="a" type="button">User Agreement</button></p>
 <p>&copy; <span id="yr"></span> <span id="ow"></span>. Bills are created by users; the owner is not a party to any transaction.</p>
 </footer>
-<div class="tabs"><button id="t1" type="button">Edit</button><button id="t2" type="button">Preview</button></div>
+</div>
+<div id="pvw"><div class="pbar"><button id="zm" type="button">Zoom 100%</button><button id="bg" class="bgb" type="button">Bigger bill</button><span>Live bill</span></div><div id="fit"><div id="sheet" aria-live="polite"></div></div></div>
+</main>
 <div id="cb" hidden><span>Allow anonymous usage statistics (no bill content)?</span><button id="ga1" class="p" type="button">Allow</button><button id="ga0" type="button">No thanks</button></div>
 <div id="ts" role="status" hidden></div>
 <dialog id="dl"><div class="dc" id="dc"></div><div class="df" id="df"></div></dialog>
@@ -153,42 +166,52 @@ const CONFIG={name:"BillMaker Pro Studio",owner:"Apex Tech Solutions Studio",ema
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const e=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),br=s=>e(s).replace(/\n/g,"<br>");
 const n=v=>{v=+v;return isFinite(v)&&v>0?Math.min(v,1e12):0},off=f=>CONFIG.off.includes(f);
-const TG=[["hd","Business header"],["logo","Logo"],["sub","Subtotal"],["dis","Discount"],["tx","Tax"],["ob","Old balance"],["pd","Amount paid"],["rm","Remaining"],["sts","Payment status"],["pay","Payment details"],["nt","Notes"],["stp","Rubber stamp"],["sl","Signature"],["wm","Watermark"],["ft","Footer terms"]];
+const TG=[["hd","Business header"],["logo","Logo"],["ttl","Bill title"],["nmb","Bill number"],["dte","Date"],["cu","Customer block"],["sr","Serial number column (#)"],["qt","Qty column"],["pr","Price column"],["sub","Subtotal"],["dis","Discount"],["tx","Tax"],["ob","Old balance"],["pd","Amount paid"],["rm","Remaining"],["sts","Payment status"],["pay","Payment details"],["nt","Notes"],["stp","Rubber stamp"],["sl","Signature"],["wm","Watermark"],["ft","Footer terms"],["cg","Credit line at bottom"]];
+const LBD={bill:"Bill to",no:"No",date:"Date",status:"Status",desc:"Description",qty:"Qty",price:"Price",total:"Total",sub:"Subtotal",disc:"Discount",tax:"Tax",ob:"Old balance",gt:"Grand total",paid:"Amount paid",rem:"Remaining",pay:"Pay to",notes:"Notes",sig:"Authorized signature",cg:"Computer-generated with "+CONFIG.name,PAID:"PAID",PARTIAL:"PARTIAL PAYMENT",UNPAID:"UNPAID",CREDIT:"UDHAR / CREDIT"};
+const lb=k=>S.lb&&typeof S.lb[k]==="string"&&S.lb[k].trim()?S.lb[k].slice(0,40):LBD[k];
 const DT={inv:"INVOICE",tax:"TAX INVOICE",quo:"QUOTATION",est:"ESTIMATE",cm:"CASH MEMO",rc:"RECEIPT"};
 const SL={PAID:"PAID",PARTIAL:"PARTIAL PAYMENT",UNPAID:"UNPAID",CREDIT:"UDHAR / CREDIT"};
 const IMG=/^data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+$/,COL=/^#[0-9a-f]{6}$/i;
 const today=()=>new Date().toLocaleDateString("en-CA");
-const def=()=>({dt:"inv",title:"",no:"INV-0001",date:today(),lay:"a4",cur:"PKR",bn:"",tag:"",ph:"",ad:"",ntn:"",strn:"",pay:"",logo:"",cn:"",cp:"",ca:"",mode:"it",items:[{d:"",q:1,p:0}],ld:"",lump:0,tax:0,dm:"fx",dv:0,ob:0,pd:0,st:"auto",ac:"#0f766e",ink:"#1d4ed8",sig:"",nt:"",ft:"Thank you for your business.",t:Object.fromEntries(TG.map(x=>[x[0],1]))});
+const def=()=>({dt:"inv",title:"",no:"INV-0001",date:today(),lay:"a4",cur:"PKR",dc:"2",bn:"",tag:"",ph:"",ad:"",ntn:"",strn:"",pay:"",logo:"",cn:"",cp:"",ca:"",mode:"it",items:[{d:"",q:1,p:0}],ld:"",lump:0,tax:0,dm:"fx",dv:0,ob:0,pd:0,st:"auto",ac:"#0f766e",ink:"#1d4ed8",ff:"s",fs:"m",ha:"l",ls:"m",wmt:"",sig:"",nt:"",ft:"Thank you for your business.",lb:{},t:Object.fromEntries(TG.map(x=>[x[0],x[0]==="sr"?0:1]))});
 let S=def();
 try{const o=JSON.parse(localStorage.getItem("bm")||"null");if(o&&typeof o==="object")S={...def(),...o,t:{...def().t,...o.t}}}catch(_){}
 S.items=(Array.isArray(S.items)?S.items:[]).slice(0,200).map(x=>({d:String(x&&x.d||"").slice(0,120),q:n(x&&x.q),p:n(x&&x.p)}));
 if(!S.items.length)S.items=def().items;
+if(!S.lb||typeof S.lb!=="object"||Array.isArray(S.lb))S.lb={};
 const isQ=()=>S.dt==="quo"||S.dt==="est";
-const m=v=>(S.cur||"")+" "+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const m=v=>(S.cur||"")+" "+v.toLocaleString("en-US",{minimumFractionDigits:dp(),maximumFractionDigits:dp()});
 function calc(){const it=S.mode==="lump"?[{d:S.ld,q:1,p:n(S.lump)}]:S.items;
 const sub=it.reduce((a,x)=>a+n(x.q)*n(x.p),0),d=S.dm==="pc"?sub*Math.min(n(S.dv),100)/100:Math.min(n(S.dv),sub);
 const tx=(sub-d)*Math.min(n(S.tax),100)/100,tot=sub-d+tx,gr=tot+(isQ()?0:n(S.ob)),pd=n(S.pd),rm=Math.max(gr-pd,0);
 const st=S.st!=="auto"&&SL[S.st]?S.st:(gr>0&&rm<.005?"PAID":pd>0?"PARTIAL":"UNPAID");
 return{it,sub,d,tx,tot,gr,pd,rm,st}}
-function render(){const c=calc(),q=isQ(),T=S.t,ac=COL.test(S.ac)?S.ac:"#0f766e",ink=COL.test(S.ink)?S.ink:"#1d4ed8",L=["a4","l80","l58"].includes(S.lay)?S.lay:"a4",sh=$("#sheet");
-sh.className=L;sh.style.setProperty("--ac",ac);
+const W={a4:794,l80:302,l58:219},LS={s:40,m:64,l:100},FS={s:.9,m:1,l:1.15},FF={s:"",r:"Georgia,'Times New Roman',serif",m:"ui-monospace,Menlo,Consolas,monospace"};
+const dp=()=>String(S.dc)==="0"?0:2,fn=v=>e(v.toFixed(dp()));
+let zm=0;
+function fit(){const sh=$("#sheet"),f=$("#fit"),w=parseFloat(sh.style.width)||794,av=$("#pvw").clientWidth-24,k=zm?1:Math.min(sh.className==="a4"?1:1.5,Math.max(.2,av/w));sh.style.transform="scale("+k+")";f.style.width=w*k+"px";f.style.height=sh.offsetHeight*k+"px"}
+function render(){const c=calc(),q=isQ(),T=S.t,sr=T.sr,ac=COL.test(S.ac)?S.ac:"#0f766e",ink=COL.test(S.ink)?S.ink:"#1d4ed8",L=W[S.lay]?S.lay:"a4",sh=$("#sheet");
+sh.className=L;sh.style.setProperty("--ac",ac);sh.style.width=W[L]+"px";sh.style.fontSize=({a4:13,l80:11,l58:10}[L]*(FS[S.fs]||1))+"px";sh.style.fontFamily=FF[S.ff]||"";
 $("#pg").textContent="@page{size:"+(L==="a4"?"A4":L==="l80"?"80mm auto":"58mm auto")+";margin:"+(L==="a4"?"10mm":"2mm")+"}";
 $("#itw").hidden=S.mode==="lump";$("#lw").hidden=S.mode!=="lump";$("#tw").hidden=!(S.dt==="tax"&&(!S.ntn||!S.strn));
-const rows=c.it.map(x=>"<tr><td>"+br(x.d)+"</td><td class=r>"+n(x.q)+"</td><td class=r>"+e(n(x.p).toFixed(2))+"</td><td class=r>"+e((n(x.q)*n(x.p)).toFixed(2))+"</td></tr>").join("");
-const R=(a,v,on,k)=>on?"<div class='"+(k||"")+"'><span>"+a+"</span><span>"+e(m(v))+"</span></div>":"";
-sh.innerHTML=(T.wm&&!q?"<div class=wm>"+e(SL[c.st])+"</div>":"")
-+(T.hd?"<div class=hd>"+(T.logo&&!off("logo")&&IMG.test(S.logo)?"<img class=lg src=\""+S.logo+"\" alt=\"\">":"")+"<div><h2>"+(e(S.bn)||"Your business name")+"</h2>"+e(S.tag)+(S.ph?"<br>Ph: "+e(S.ph):"")+(S.ad?"<br>"+br(S.ad):"")+(S.ntn?"<br>NTN: "+e(S.ntn):"")+(S.strn?"<br>STRN: "+e(S.strn):"")+"</div></div>":"")
-+"<h1 style=\"color:"+ac+"\">"+(e(S.title)||DT[S.dt]||"INVOICE")+"</h1>"
-+"<div class=mt><div><b>No:</b> "+e(S.no)+"<br><b>Date:</b> "+e(S.date)+"</div><div><b>Bill to:</b> "+(e(S.cn)||"Customer")+(S.cp?"<br>Ph: "+e(S.cp):"")+(S.ca?"<br>"+br(S.ca):"")+"</div></div>"
-+(!q&&T.sts?"<div><b>Status:</b> "+SL[c.st]+"</div>":"")
-+"<table><tr><th>Description</th><th class=r>Qty</th><th class=r>Price</th><th class=r>Total</th></tr>"+rows+"</table>"
-+"<div class=tt>"+R("Subtotal",c.sub,T.sub)+R("Discount",-c.d,T.dis&&c.d>0)+R("Tax ("+Math.min(n(S.tax),100)+"%)",c.tx,T.tx&&n(S.tax)>0)
-+R("Old balance",n(S.ob),!q&&T.ob&&n(S.ob)>0)+R(q?"Total":"Grand total",c.gr,1,"b")+R("Amount paid",c.pd,!q&&T.pd)+R("Remaining",c.rm,!q&&T.rm)+"</div>"
-+(T.pay&&!off("pay")&&S.pay?"<p><b>Pay to:</b><br>"+br(S.pay)+"</p>":"")+(T.nt&&S.nt?"<p><b>Notes:</b><br>"+br(S.nt)+"</p>":"")
-+"<div class=mt style=\"align-items:flex-end;margin-top:18px\"><div>"+(!q&&T.stp&&!off("stamp")?"<span class=stp style=\"color:"+ink+"\">"+SL[c.st]+"<br><small>"+e(S.date)+"</small></span>":"")+"</div><div style=\"text-align:center;min-width:130px\">"
-+(T.sl&&!off("sig")&&IMG.test(S.sig)?"<span class=sg style=\"background:"+ink+";--s:url("+S.sig+")\"></span>":"")+(T.sl?"<div style=\"border-top:1px solid #111;padding-top:3px\">Authorized signature</div>":"")+"</div></div>"
-+(T.ft&&S.ft?"<p class=sm>"+br(S.ft)+"</p>":"")+"<p class=sm style=\"text-align:center\">Computer-generated with "+e(CONFIG.name)+"</p>"}
-let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem("bm",JSON.stringify(S))}catch(_){}},400)};
+const rows=c.it.map((x,i)=>"<tr>"+(sr?"<td>"+(i+1)+"</td>":"")+"<td>"+br(x.d)+"</td>"+(T.qt?"<td class=r>"+n(x.q)+"</td>":"")+(T.pr?"<td class=r>"+fn(n(x.p))+"</td>":"")+"<td class=r>"+fn(n(x.q)*n(x.p))+"</td></tr>").join("");
+const th=(on,t,r)=>on?"<th"+(r?" class=r":"")+">"+e(t)+"</th>":"";
+const R=(a,v,on,k)=>on?"<div class='"+(k||"")+"'><span>"+e(a)+"</span><span>"+e(m(v))+"</span></div>":"";
+const mt=(T.nmb?"<b>"+e(lb("no"))+":</b> "+e(S.no)+"<br>":"")+(T.dte?"<b>"+e(lb("date"))+":</b> "+e(S.date):"");
+const cu=T.cu?"<b>"+e(lb("bill"))+":</b> "+(e(S.cn)||"Customer")+(S.cp?"<br>Ph: "+e(S.cp):"")+(S.ca?"<br>"+br(S.ca):""):"";
+sh.innerHTML=(T.wm&&(S.wmt||!q)?"<div class=wm>"+e(S.wmt||lb(c.st))+"</div>":"")
++(T.hd?"<div class='hd"+(S.ha==="c"?" c":"")+"'>"+(T.logo&&!off("logo")&&IMG.test(S.logo)?"<img class=lg style='max-height:"+(LS[S.ls]||64)+"px' src='"+S.logo+"' alt=''>":"")+"<div><h2>"+(e(S.bn)||"Your business name")+"</h2>"+e(S.tag)+(S.ph?"<br>Ph: "+e(S.ph):"")+(S.ad?"<br>"+br(S.ad):"")+(S.ntn?"<br>NTN: "+e(S.ntn):"")+(S.strn?"<br>STRN: "+e(S.strn):"")+"</div></div>":"")
++(T.ttl?"<h1 style='color:"+ac+"'>"+(e(S.title)||DT[S.dt]||"INVOICE")+"</h1>":"")
++(mt||cu?"<div class=mt><div>"+mt+"</div><div>"+cu+"</div></div>":"")
++(!q&&T.sts?"<div><b>"+e(lb("status"))+":</b> "+e(lb(c.st))+"</div>":"")
++"<table><tr>"+th(sr,"#")+th(1,lb("desc"))+th(T.qt,lb("qty"),1)+th(T.pr,lb("price"),1)+th(1,lb("total"),1)+"</tr>"+rows+"</table>"
++"<div class=tt>"+R(lb("sub"),c.sub,T.sub)+R(lb("disc"),-c.d,T.dis&&c.d>0)+R(lb("tax")+" ("+Math.min(n(S.tax),100)+"%)",c.tx,T.tx&&n(S.tax)>0)+R(lb("ob"),n(S.ob),!q&&T.ob&&n(S.ob)>0)+R(q?lb("total"):lb("gt"),c.gr,1,"b")+R(lb("paid"),c.pd,!q&&T.pd)+R(lb("rem"),c.rm,!q&&T.rm)+"</div>"
++(T.pay&&!off("pay")&&S.pay?"<p><b>"+e(lb("pay"))+":</b><br>"+br(S.pay)+"</p>":"")+(T.nt&&S.nt?"<p><b>"+e(lb("notes"))+":</b><br>"+br(S.nt)+"</p>":"")
++"<div class=mt style='align-items:flex-end;margin-top:18px'><div>"+(!q&&T.stp&&!off("stamp")?"<span class=stp style='color:"+ink+"'>"+e(lb(c.st))+"<br><small>"+e(S.date)+"</small></span>":"")+"</div><div style='text-align:center;min-width:130px'>"
++(T.sl&&!off("sig")&&IMG.test(S.sig)?"<span class=sg style='background:"+ink+";--s:url("+S.sig+")'></span>":"")+(T.sl?"<div style='border-top:1px solid #111;padding-top:3px'>"+e(lb("sig"))+"</div>":"")+"</div></div>"
++(T.ft&&S.ft?"<p class=sm>"+br(S.ft)+"</p>":"")+(T.cg?"<p class=sm style='text-align:center'>"+e(lb("cg"))+"</p>":"");
+fit()}
+let tm;const save=()=>{clearTimeout(tm);$("#sv").textContent="Saving...";tm=setTimeout(()=>{try{localStorage.setItem("bm",JSON.stringify(S));$("#sv").textContent="Saved on this device"}catch(_){$("#sv").textContent="Could not save (browser blocked storage)"}},400)};
 const up=()=>{render();save()},sync=()=>$$("[data-k]").forEach(el=>el.value=S[el.dataset.k]);
 function toast(t){const x=$("#ts");x.textContent=t;x.hidden=false;clearTimeout(x.t);x.t=setTimeout(()=>x.hidden=true,2500)}
 function rowsUI(){const b=$("#rows");b.innerHTML="";S.items.forEach((x,i)=>{const r=document.createElement("div");r.className="ir";r.innerHTML="<input aria-label='Item' maxlength=120 placeholder='Item'><input aria-label='Qty' type=number min=0 step=any><input aria-label='Price' type=number min=0 step=any><button aria-label='Remove item' type=button>x</button>";
@@ -217,18 +240,27 @@ if(v==="1"){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLay
 const gaSet=v=>{try{localStorage.setItem("bm_ga",v)}catch(_){}$("#cb").hidden=true;ga()};
 /* init */
 CONFIG.off.forEach(f=>$$("[data-f='"+f+"']").forEach(x=>x.remove()));
-TG.forEach(([k,l])=>{const b=document.createElement("label");b.className="ck";const i=document.createElement("input");i.type="checkbox";i.checked=!!S.t[k];i.onchange=()=>{S.t[k]=i.checked?1:0;up()};b.append(i,document.createTextNode(l));$("#tg").append(b)});
+TG.forEach(([k,l])=>{const b=document.createElement("label");b.className="ck";const i=document.createElement("input");i.type="checkbox";i.dataset.t=k;i.onchange=()=>{S.t[k]=i.checked?1:0;up()};b.append(i,document.createTextNode(l));$("#tg").append(b)});
+const syncT=()=>$$("[data-t]").forEach(i=>i.checked=!!S.t[i.dataset.t]);
+Object.keys(LBD).forEach(k=>{const b=document.createElement("label"),i=document.createElement("input");i.maxLength=40;i.placeholder="Type your own wording";i.value=typeof S.lb[k]==="string"?S.lb[k]:"";i.oninput=()=>{S.lb[k]=i.value;up()};b.append(LBD[k],i);$("#lbx").append(b)});
 $$("[data-k]").forEach(el=>el.oninput=()=>{S[el.dataset.k]=el.value;up()});
-sync();rowsUI();render();
+const D=$$("#fm details");
+D.forEach((d,i)=>{d.addEventListener("toggle",()=>{if(d.open)D.forEach(o=>{if(o!==d)o.open=false})});if(i<D.length-1){const b=document.createElement("button");b.type="button";b.className="p f";b.textContent="Next step";b.onclick=()=>{D[i+1].open=true;D[i+1].scrollIntoView({block:"start",behavior:"smooth"})};d.querySelector(".g").append(b)}});
+const PS={s:{lay:"a4",off:["stp","wm","sl","nt","sr","pay"]},r:{lay:"l80",off:["stp","wm","sl","nt","sr","pay","ft"]},f:{lay:"a4",off:[]}};
+$$("[data-ps]").forEach(b=>b.onclick=()=>{const p=PS[b.dataset.ps];S.lay=p.lay;TG.forEach(([x])=>S.t[x]=p.off.includes(x)?0:1);sync();syncT();up();toast("Style applied. Change anything you like.")});
+sync();syncT();rowsUI();render();
 $("#ad").onclick=()=>{if(S.items.length<200){S.items.push({d:"",q:1,p:0});rowsUI();up()}};
 $("#lf").onchange=x=>img(x.target.files[0],300,false,d=>{S.logo=d;up()});
 $("#sf").onchange=x=>img(x.target.files[0],400,true,d=>{S.sig=d;up()});
 $("#lr").onclick=()=>{S.logo="";$("#lf").value="";up()};$("#sr").onclick=()=>{S.sig="";$("#sf").value="";up()};
-$("#bn").onclick=()=>{if(!confirm("Start a new bill? Items, customer and payment fields are cleared. Business details are kept."))return;
+$("#bn").onclick=()=>{if(!confirm("Start a new bill? Items, customer and payment fields are cleared. Your shop details and style are kept."))return;
 Object.assign(S,{items:def().items,mode:"it",lump:0,ld:"",cn:"",cp:"",ca:"",pd:0,ob:0,dv:0,st:"auto",date:today(),no:S.no.replace(/(\d+)(\D*)$/,(_,a,b)=>String(+a+1).padStart(a.length,"0")+b)});sync();rowsUI();up()};
-$("#bw").onclick=wa;$("#bc").onclick=copy;$("#bp").onclick=()=>window.print();
+$("#bw").onclick=wa;$("#bc").onclick=copy;
+$("#bp").onclick=()=>{toast("In the print window, pick Save as PDF to download, or choose your printer.");setTimeout(()=>window.print(),400)};
 $("#bs").onclick=()=>navigator.share?navigator.share({title:S.title||DT[S.dt],text:txt()}).catch(()=>{}):copy();
-$("#t1").onclick=()=>document.body.dataset.v="f";$("#t2").onclick=()=>{document.body.dataset.v="p";scrollTo(0,0)};
+$("#zm").onclick=()=>{zm=1-zm;$("#zm").textContent=zm?"Fit page":"Zoom 100%";fit()};
+$("#bg").onclick=()=>{const b=document.body.classList.toggle("big");$("#bg").textContent=b?"Smaller bill":"Bigger bill"};
+if(window.ResizeObserver)new ResizeObserver(fit).observe($("#pvw"));addEventListener("resize",fit);
 $$("[data-d]").forEach(b=>b.onclick=()=>doc(b.dataset.d));
 $("#ga1").onclick=()=>gaSet("1");$("#ga0").onclick=()=>gaSet("0");
 $("#yr").textContent=new Date().getFullYear();$("#ow").textContent=CONFIG.owner;
