@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# DOMAIN CHANGE: update this URL when you buy a domain
+Sitemap: https://uppalc.github.io/billmaker/sitemap.xml
